@@ -114,10 +114,11 @@ a{color:inherit;}
 }
 
 main{padding-top:4.2rem;}
-.page{
-  min-height:100vh;
-  scroll-snap-align:start;
-  scroll-margin-top:4.2rem;
+.page {
+  min-height: 100vh;
+  scroll-snap-align: start;
+  scroll-margin-top: 4.2rem;
+  margin-bottom: 30vh;
 }
 
 .hero{position:relative; overflow:hidden; padding:4.5rem 0 5rem;}
