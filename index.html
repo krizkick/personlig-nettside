@@ -93,32 +93,21 @@
   <section class="page" id="prosjekter" data-page="prosjekter">
     <div class="container section">
       <h2>Prosjekter</h2>
-      <div class="project-grid">
-        <div class="panel">
-          <span class="status">Fullført</span>
-          <h3>Fuktstyring av baderomsvifte</h3>
-          <p>En ESP32 som henter inn miljødata fra en BME680 sensor og sender det over MQTT. En ny ESP32 henter signalet og styrer viften ved å lage et 0-10 Volt signal.</p>
-          <div class="pills"><span class="pill">ESP32</span><span class="pill">MQTT</span><span class="pill">SPI</span><span class="pill">BME680</span></div>
-        </div>
-        <div class="panel">
-          <span class="status">Under utvikling</span>
-          <a href="https://rekkpolet.no" target="_blank"><h3 >Rekkpolet</h3></a>
-          <p>Telefon applikasjon som gir push varsling når vinmonopolet har endret på åpningstider. Nyttig i høytider</p>
-          <div class="pills"><span class="pill">html</span><span class="pill">Python</span></div>
-        </div>
-        <div class="panel">
-          <span class="status">I drift</span>
-          <h3>Personlig nettside</h3>
-          <p>Laget nettside der jeg forteller litt om meg selv. Nettsiden er skrevet i HTML/css/js. Siden er hosted av cloudflare pages og blir oppdatert med gjevne mellomrom.</p>
-          <div class="pills"><span class="pill">HTML</span><span class="pill">CSS</span><span class="pill">Javascript</span></div>
-        </div>
-        <div class="panel">
-          <span class="status">I drift</span>
-          <a href="https://hangman.kristofferhansen.no" target="_blank"><h3>Hangman</h3></a>
-          <p>Har gjenskapt spillet hangman. Spillets logikk er skrevet i python, men ved bruk av biblioteket pyscript har jeg laget en frontend i HTML/css.<br>
-          Du finner spillet <a href="https://hangman.kristofferhansen.no" target="_blank">HER</a>. Lykke til! :)
-          </p>
-          <div class="pills"><span class="pill">HTML</span><span class="pill">CSS</span><span class="pill">Python</span><span class="pill">pyscript</span>
+      <div class="project-grid" id="liste">
+      
+        <template id="mal">
+          <article class="panel">
+            <div class="bilde" data-felt="bilde"></div>
+            <h2 class="prosjekt-tittel" data-felt="tittel"></h2>
+            <div class="beskrivelse" data-felt="beskrivelse"></div>
+            <div class="status" data-felt="status"></div>
+            <div class="tekst" data-felt="tekst"></div>
+            <div class="link" data-felt="link"></div>
+            <div class="github" data-felt="github"></div>
+            <div class="tags-prog" data-liste="tags_prog"></div>
+            <div class="tags-tool" data-liste="tags_tool"></div>
+          </article>
+        </template>
       </div>
     </div>
   </section>

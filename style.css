@@ -10,6 +10,10 @@
   --grid-line: rgba(20,33,46,0.05);
   --font-display: "Crete Round", serif;
   --font-body: "Crete Round", serif;
+
+  /* Kortstørrelse (endres her) */
+  --kort-bredde:340px;
+  --kort-hoyde:560px;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
@@ -36,6 +40,7 @@
   --grid-line: rgba(231,237,242,0.05);
 }
 
+/* ===== Grunnoppsett ===== */
 *{box-sizing:border-box;}
 html{
   scrollbar-gutter:stable;
@@ -44,7 +49,7 @@ html{
 }
 body{
   margin:0;
-  padding: 0 20px;
+  padding:0 20px;
   background-color:var(--bg);
   background-image:
     linear-gradient(var(--grid-line) 1px, transparent 1px),
@@ -63,6 +68,7 @@ a{color:inherit;}
 *:focus{outline:none;}
 *:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:2px;}
 
+/* ===== Navigasjon ===== */
 .topnav{
   position:fixed; top:0; left:0; right:0; z-index:50;
   display:grid;
@@ -104,30 +110,37 @@ a{color:inherit;}
   grid-column:3;
 }
 @media (max-width:640px){
-  .navlinks{
-    display:none;
-  }
+  .navlinks{display:none;}
 }
 @media (max-width:480px){
   .topnav{padding:0.7rem 1rem;}
-  .brand{font-size:0.95rem;}
 }
 
+/* ===== Sider ===== */
 main{padding-top:4.2rem;}
+<<<<<<< HEAD
 .page {
   min-height: 100vh;
   scroll-snap-align: start;
   scroll-margin-top: 4.2rem;
   margin-bottom: 75vh;
+=======
+.page{
+  min-height:100vh;
+  scroll-snap-align:start;
+  scroll-margin-top:4.2rem;
+  margin-bottom:75vh; /* gir tomrom etter hver seksjon: bruk .page:last-child hvis du bare vil ha det på den siste */
+>>>>>>> 7e80b8b (nytt prosjekt oppsett)
 }
 
+/* ===== Hjem ===== */
 .hero{position:relative; overflow:hidden; padding:4.5rem 0 5rem;}
 @media (max-width:600px){.hero{padding:3rem 0 3.5rem;}}
 .hero-traces{position:absolute; inset:0; width:100%; height:100%; opacity:0.4; z-index:0; pointer-events:none;}
-.hero-traces-mobile{ display:none; }
+.hero-traces-mobile{display:none;}
 @media (max-width:640px){
-  .hero-traces-desktop{ display:none; }
-  .hero-traces-mobile{ display:block; }
+  .hero-traces-desktop{display:none;}
+  .hero-traces-mobile{display:block;}
 }
 .hero-traces .trace{fill:none; stroke:var(--accent); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:1000; stroke-dashoffset:1000; animation:draw 1.8s ease-out forwards;}
 .hero-traces .node{fill:var(--accent); opacity:0; animation:nodeIn 0.5s ease-out forwards;}
@@ -147,6 +160,16 @@ main{padding-top:4.2rem;}
   }
 }
 
+/* skrive-animasjon */
+#typewriter::after{
+  content:"|";
+  animation:blink 0.8s step-end infinite;
+}
+@keyframes blink{
+  50%{opacity:0;}
+}
+
+/* ===== Knapper og piller ===== */
 .btn{display:inline-block; font-family:var(--font-body); font-weight:400; font-size:0.95rem; padding:0.7rem 1.3rem; border-radius:3px; text-decoration:none; border:1px solid transparent; transition:transform 0.12s ease, background 0.15s ease, border-color 0.15s ease; cursor:pointer;}
 .btn-primary{background:var(--accent); color:#fff;}
 .btn-primary:hover{transform:translateY(-1px);}
@@ -155,23 +178,168 @@ main{padding-top:4.2rem;}
 
 .pill{font-size:0.82rem; padding:0.3rem 0.7rem; border:1px solid var(--line); border-radius:20px; color:var(--ink-muted); background:var(--panel);}
 
-.section{padding:4rem 0;}
+/* ===== Seksjoner (Prosjekter og CV) ===== */
+/* Bare topp og bunn, slik at .container beholder sidemarginen sin */
+.section{padding-top:4rem; padding-bottom:4rem;}
 .section h2{font-size:clamp(1.6rem, 2.5vw + 0.5rem, 2.2rem); margin-bottom:1.8rem;}
 
-.about-grid{display:grid; grid-template-columns:1.4fr 1fr; gap:3rem; align-items:start;}
-@media (max-width:760px){.about-grid{grid-template-columns:1fr;}}
-.about-text p{max-width:62ch;}
-.interest-box{border:1px solid var(--line); padding:1.5rem; background:var(--panel);}
-.interest-box h3{font-size:1rem; margin-bottom:1rem;}
-.interest-box .pills{display:flex; flex-wrap:wrap; gap:0.5rem;}
+/* ===== Prosjektkort ===== */
+/* Rekkefølge i kortet: bilde, tittel, beskrivelse, tekst, tags, knapper nederst */
+.project-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(min(100%, var(--kort-bredde)), var(--kort-bredde)));
+  justify-content:start;
+  gap:1.6rem;
+}
+.project-grid article{
+  position:relative;
+  display:grid;
+  grid-template-rows:
+    auto     /* 1 bilde */
+    1.8rem   /* 2 tittel */
+    4.1rem   /* 3 beskrivelse */
+    auto     /* 4 tags_prog */
+    auto     /* 5 tags_tool */
+    1fr      /* 6 luft som tar resten */
+    auto     /* 7 Åpne */
+    auto;    /* 8 GitHub */
+  row-gap:0.6rem;
+  height:var(--kort-hoyde);
+  padding:1.25rem;
+  overflow:hidden;
+  border:1px solid var(--line);
+  background:var(--panel);
+}
 
+.project-grid .bilde{grid-row:1;}
+.project-grid .prosjekt-tittel{grid-row:2;}
+.project-grid .beskrivelse{grid-row:3; align-self:start;}
+.project-grid .tags-prog{grid-row:4; align-self:start;}
+.project-grid .tags-tool{grid-row:5; align-self:start;}
+.project-grid .link{grid-row:7;}
+.project-grid .github{grid-row:8;}
+
+.project-grid article::before,
+.project-grid article::after{content:''; position:absolute; width:14px; height:14px;}
+.project-grid article::before{top:0; left:0; border-top:2px solid var(--accent); border-left:2px solid var(--accent);}
+.project-grid article::after{bottom:0; right:0; border-bottom:2px solid var(--accent); border-right:2px solid var(--accent);}
+
+/* Bilde: plassen er alltid reservert, også når det ikke finnes bilde */
+.project-grid .bilde{
+  width:100%;
+  aspect-ratio:2 / 1;
+  background:var(--bg-alt);
+  border:1px solid var(--line);
+  overflow:hidden;
+}
+.project-grid .bilde img{display:block; width:100%; height:100%; object-fit:cover;}
+
+/* Status ligger som en merkelapp oppå bildet og tar ikke plass i kortet */
+.project-grid .status{
+  position:absolute;
+  top:1.75rem;
+  left:1.75rem;
+  font-size:0.78rem;
+  line-height:1.4;
+  color:var(--accent-2);
+  background:var(--panel);
+  border:1px solid var(--accent-2);
+  padding:0.1rem 0.6rem;
+  border-radius:20px;
+}
+
+/* Høyere spesifisitet enn ".section h2", så tittelen ikke blir like stor som seksjonstittelen */
+.project-grid .prosjekt-tittel{font-size:1.15rem; margin:0;}
+
+.project-grid .beskrivelse,
+.project-grid .tekst{
+  font-size:0.9rem;
+  line-height:1.5;
+  color:var(--ink-muted);
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.project-grid .beskrivelse{-webkit-line-clamp:3; line-clamp:3;}
+.project-grid .tekst{-webkit-line-clamp:2; line-clamp:2;}
+
+/* Tags: to kolonner. Fargen (--tag) arves av taggene og kan overstyres per tag lenger ned. */
+.project-grid .tags-prog{--tag:var(--accent);}
+.project-grid .tags-tool{--tag:var(--accent-2);}
+.project-grid .tags-prog,
+.project-grid .tags-tool{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0.4rem;
+}
+.project-grid .tags-prog:empty,
+.project-grid .tags-tool:empty{display:none;}
+
+.project-grid .tags-prog span,
+.project-grid .tags-tool span{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:0.4rem;
+  min-width:0;
+  overflow:hidden;
+  white-space:nowrap;
+  padding:0.3rem 0.6rem;
+  font-size:0.8rem;
+  line-height:1.2;
+  border-radius:999px;
+  /* blander tagfargen med tekstfarge og bakgrunn, så det er lesbart i både lyst og mørkt tema */
+  color:color-mix(in srgb, var(--tag) 70%, var(--ink));
+  background:color-mix(in srgb, var(--tag) 14%, var(--panel));
+  border:1px solid color-mix(in srgb, var(--tag) 45%, var(--panel));
+}
+
+/* Logo: SVG-filen brukes som maske, så den får samme farge som teksten */
+.ikon{flex:none; width:1.1em; height:1.1em; object-fit:contain;}
+.ikon[hidden]{display:none;}
+
+.tag-python{--tag:#3776ab;}
+.tag-html{--tag:#e34f26;}
+.tag-css{--tag:#1572b6;}
+.tag-javascript{--tag:#f7df1e;}
+.tag-typescript{--tag:#3178c6;}
+.tag-react{--tag:#61dafb;}
+.tag-tailwind{--tag:#38bdf8;}
+.tag-git{--tag:#f05032;}
+.tag-github{--tag:#8b949e;}
+.tag-pyscript{--tag:#a259ff;}
+.tag-docker{--tag:#2496ed;}
+.tag-arduino{--tag:#00979d;}
+.tag-esp32{--tag:#e7352c;}
+.tag-mqtt{--tag:#a020a0;}
+.tag-home-assistant{--tag:#18bcf2;}
+
+/* Knapper helt nederst. Den første som finnes skyver seg ned (margin-top:auto). */
+.project-grid .link a,
+.project-grid .github a{
+  display:block;
+  text-align:center;
+  text-decoration:none;
+  font-size:0.9rem;
+  line-height:1.2;
+  padding:0.55rem 1rem;
+  border-radius:3px;
+  border:1px solid var(--line);
+  transition:transform 0.12s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.project-grid .link a{background:var(--accent); border-color:var(--accent); color:#fff;}
+.project-grid .link a:hover{transform:translateY(-1px);}
+.project-grid .github a{color:var(--ink);}
+.project-grid .github a:hover{border-color:var(--accent); color:var(--accent);}
+
+/* ===== CV ===== */
 .cv-block{margin-bottom:2.5rem;}
 .cv-block h3{font-size:1.15rem; margin-bottom:1.3rem; padding-bottom:0.5rem; border-bottom:1px solid var(--line);}
 .timeline{list-style:none; margin:0; padding:0; border-left:2px solid var(--line);}
 .tl-item{position:relative; padding:0 0 1.6rem 1.5rem;}
 .tl-item::before{content:''; position:absolute; left:-6.5px; top:0.3rem; width:11px; height:11px; border-radius:50%; background:var(--accent); border:2px solid var(--bg);}
-.tl-title{font-size:1.05rem; margin:0 0 0.15rem; display: flex; justify-content: space-between; align-items:baseline;}
-.tl-time{font-size:1.05rem; white-space: nowrap; flex-shrink: 0;}
+.tl-title{font-size:1.05rem; margin:0 0 0.15rem; display:flex; justify-content:space-between; align-items:baseline;}
+.tl-time{font-size:1.05rem; white-space:nowrap; flex-shrink:0;}
 .tl-org{color:var(--ink-muted); font-size:0.92rem; margin:0 0 0.4rem;}
 .tl-desc{font-size:0.92rem; color:var(--ink-muted); max-width:55ch;}
 
@@ -180,56 +348,23 @@ main{padding-top:4.2rem;}
 .skill-group .pills{display:flex; flex-wrap:wrap; gap:0.5rem;}
 
 .contact-placeholder{
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-  align-items: center;
-  justify-content: center;
+  display:flex;
+  flex-wrap:wrap;
+  gap:1.5rem;
+  align-items:center;
+  justify-content:center;
+}
+.contact-placeholder a{
+  display:flex;
+  text-align:center;
+  align-items:center;
+  justify-content:center;
+  width:120px;
+  height:60px;
+}
+.contact-placeholder img{
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
 }
 
-.contact-placeholder a {
-  display: flex;
-  text-align: center;
-  align-items: center;
-  justify-content: center;
-  width: 120px;
-  height: 60px;
-}
-
-.contact-placeholder img {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-}
-
-.project-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:1.6rem;}
-.panel{position:relative; border:1px solid var(--line); background:var(--panel); padding:1.6rem;}
-.panel::before, .panel::after{content:''; position:absolute; width:14px; height:14px;}
-.panel::before{top:-1px; left:-1px; border-top:2px solid var(--accent); border-left:2px solid var(--accent);}
-.panel::after{bottom:-1px; right:-1px; border-bottom:2px solid var(--accent); border-right:2px solid var(--accent);}
-.panel h3{font-size:1.1rem; margin-bottom:0.5rem;}
-.status{display:inline-block; font-size:0.78rem; color:var(--accent-2); border:1px solid var(--accent-2); padding:0.15rem 0.6rem; border-radius:20px; margin-bottom:0.8rem;}
-.panel p{font-size:0.92rem; color:var(--ink-muted); margin-bottom:1rem;}
-.panel .pills{display:flex; flex-wrap:wrap; gap:0.4rem;}
-.panel.ghost{border-style:dashed; opacity:0.75;}
-.panel.ghost::before, .panel.ghost::after{display:none;}
-
-footer{padding:2.5rem 0; color:var(--ink-muted); font-size:0.85rem; border-top:1px solid var(--line);}
-
-@media print{
-  .topnav, footer, .hero-traces, .btn, .theme-toggle{display:none !important;}
-  main{padding-top:0;}
-  body{background:#fff; color:#000;}
-  .page{display:none !important;}
-  #cv{display:block !important;}
-  .panel, .interest-box{border-color:#999;}
-  a{color:#000; text-decoration:underline;}
-}
-/* skrive animasjon */
-#typewriter::after{
-  content: "|";
-  animation: blink 0.8s step-end infinite;
-}
-@keyframes blink{
-  50% { opacity: 0; }
-}
