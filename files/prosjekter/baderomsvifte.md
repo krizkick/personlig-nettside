@@ -1,6 +1,6 @@
 ---
 Tittel: Fuktstyring av baderomsvifte
-Beskrivelse: En ESP32 som henter inn miljødata fra en BME680 sensor og sender det over MQTT. En ny ESP32 henter signalet og styrer viften ved å lage et 0-10 volt signal. Nettside for enkel overstyring av viftehastighet.
+Beskrivelse: En ESP32 som henter inn data via BME680 sensor, sender det over MQTT og en ny ESP32 bruker dataen for å styre en vifte.
 Bilde: 
 Link: 
 Github: 

@@ -1,6 +1,6 @@
 ---
 Tittel: Rekkpolet
-Beskrivelse: Nettside og mobilapp som gir push varslinger når vinmonopolet har endret åpningstid. Mulighet for å abonnere på flere butikker. Veldig nyttig rundt høytider.
+Beskrivelse: Nettside og mobilapp som gir push varslinger når vinmonopolet har endret åpningstid. Nyttig i høytider.
 Bilde: /files/bilder/rekkpolet.png
 Link: https://rekkpolet.no
 Github: 
