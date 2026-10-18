@@ -186,15 +186,16 @@ main{padding-top:4.2rem;}
 .project-grid article{
   position:relative;
   display:grid;
+  grid-template-columns:1fr 1fr;
   grid-template-rows:
     auto     /* 1 bilde */
     1.8rem   /* 2 tittel */
     4.1rem   /* 3 beskrivelse */
-    auto     /* 4 tags_prog */
-    auto     /* 5 tags_tool */
-    1fr      /* 6 luft som tar resten */
-    auto     /* 7 Åpne */
-    auto;    /* 8 GitHub */
+    auto     /* 4 tags */
+    1fr      /* 5 luft */
+    auto     /* 6 Åpne */
+    auto;    /* 7 GitHub */
+  column-gap:0.6rem;
   row-gap:0.6rem;
   height:var(--kort-hoyde);
   padding:1.25rem;
@@ -202,19 +203,15 @@ main{padding-top:4.2rem;}
   border:1px solid var(--line);
   background:var(--panel);
 }
+.project-grid article > *{grid-column:1 / -1;}
 
 .project-grid .bilde{grid-row:1;}
 .project-grid .prosjekt-tittel{grid-row:2;}
 .project-grid .beskrivelse{grid-row:3; align-self:start;}
-.project-grid .tags-prog{grid-row:4; align-self:start;}
-.project-grid .tags-tool{grid-row:5; align-self:start;}
-.project-grid .link{grid-row:7;}
-.project-grid .github{grid-row:8;}
-
-.project-grid article::before,
-.project-grid article::after{content:''; position:absolute; width:14px; height:14px;}
-.project-grid article::before{top:0; left:0; border-top:2px solid var(--accent); border-left:2px solid var(--accent);}
-.project-grid article::after{bottom:0; right:0; border-bottom:2px solid var(--accent); border-right:2px solid var(--accent);}
+.project-grid .tags-prog{grid-row:4; grid-column:1; align-self:start;}
+.project-grid .tags-tool{grid-row:4; grid-column:2; align-self:start;}
+.project-grid .link{grid-row:6;}
+.project-grid .github{grid-row:7;}
 
 /* Bilde: plassen er alltid reservert, også når det ikke finnes bilde */
 .project-grid .bilde{
@@ -226,19 +223,6 @@ main{padding-top:4.2rem;}
 }
 .project-grid .bilde img{display:block; width:100%; height:100%; object-fit:cover;}
 
-/* Status ligger som en merkelapp oppå bildet og tar ikke plass i kortet */
-.project-grid .status{
-  position:absolute;
-  top:1.75rem;
-  left:1.75rem;
-  font-size:0.78rem;
-  line-height:1.4;
-  color:var(--accent-2);
-  background:var(--panel);
-  border:1px solid var(--accent-2);
-  padding:0.1rem 0.6rem;
-  border-radius:20px;
-}
 
 /* Høyere spesifisitet enn ".section h2", så tittelen ikke blir like stor som seksjonstittelen */
 .project-grid .prosjekt-tittel{font-size:1.15rem; margin:0;}
@@ -261,7 +245,7 @@ main{padding-top:4.2rem;}
 .project-grid .tags-prog,
 .project-grid .tags-tool{
   display:grid;
-  grid-template-columns:1fr 1fr;
+  grid-template-columns:1fr;
   gap:0.4rem;
 }
 .project-grid .tags-prog:empty,
