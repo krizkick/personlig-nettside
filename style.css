@@ -313,6 +313,8 @@ main{padding-top:4.2rem;}
 .tag-esp32{--tag:#e7352c;}
 .tag-mqtt{--tag:#a020a0;}
 .tag-home-assistant{--tag:#18bcf2;}
+.tag-c\+\+{--tag:#00599c;}
+.tag-css{--tag:#1572b6;}
 
 /* Knapper helt nederst. Den første som finnes skyver seg ned (margin-top:auto). */
 .project-grid .link a,
