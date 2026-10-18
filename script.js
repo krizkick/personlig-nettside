@@ -141,6 +141,8 @@ function lagKort(d) {
     } else if (felt === "link" || felt === "github") {
       const a = document.createElement("a");
       a.href = verdi;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
       a.textContent = felt === "link" ? "Åpne" : "GitHub";
       el.appendChild(a);
     } else {
