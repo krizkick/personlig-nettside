@@ -118,19 +118,11 @@ a{color:inherit;}
 
 /* ===== Sider ===== */
 main{padding-top:4.2rem;}
-<<<<<<< HEAD
 .page {
   min-height: 100vh;
   scroll-snap-align: start;
   scroll-margin-top: 4.2rem;
   margin-bottom: 75vh;
-=======
-.page{
-  min-height:100vh;
-  scroll-snap-align:start;
-  scroll-margin-top:4.2rem;
-  margin-bottom:75vh; /* gir tomrom etter hver seksjon: bruk .page:last-child hvis du bare vil ha det på den siste */
->>>>>>> 7e80b8b (nytt prosjekt oppsett)
 }
 
 /* ===== Hjem ===== */
