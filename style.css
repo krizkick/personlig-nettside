@@ -173,14 +173,14 @@ main{padding-top:4.2rem;}
 /* ===== Seksjoner (Prosjekter og CV) ===== */
 /* Bare topp og bunn, slik at .container beholder sidemarginen sin */
 .section{padding-top:4rem; padding-bottom:4rem;}
-.section h2{font-size:clamp(1.6rem, 2.5vw + 0.5rem, 2.2rem); margin-bottom:1.8rem;}
+.section h2{font-size:clamp(1.6rem, 2.5vw + 0.5rem, 2.2rem); margin-bottom:1.8rem; text-align:center;}
 
 /* ===== Prosjektkort ===== */
 /* Rekkefølge i kortet: bilde, tittel, beskrivelse, tekst, tags, knapper nederst */
 .project-grid{
   display:grid;
   grid-template-columns:repeat(auto-fill, minmax(min(100%, var(--kort-bredde)), var(--kort-bredde)));
-  justify-content:start;
+  justify-content:center;
   gap:1.6rem;
 }
 .project-grid article{
