@@ -12,6 +12,5 @@ Tags_prog:
 Tags_tool:
 - PlatformIO
 - MQTT
-- SPI
 - ESP32
 ---
