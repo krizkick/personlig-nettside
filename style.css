@@ -1,34 +1,4 @@
 :root{
-  --bg:#EEF2F4;
-  --bg-alt:#E3E9ED;
-  --panel:#FFFFFF;
-  --ink:#14212E;
-  --ink-muted:#4C5E6C;
-  --accent:#C4651B;
-  --accent-2:#1B7A72;
-  --line:#C7D0D6;
-  --grid-line: rgba(20,33,46,0.05);
-  --font-display: "Crete Round", serif;
-  --font-body: "Crete Round", serif;
-
-  /* Kortstørrelse (endres her) */
-  --kort-bredde:340px;
-  --kort-hoyde:560px;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#101922;
-    --bg-alt:#16212C;
-    --panel:#16212C;
-    --ink:#E7EDF2;
-    --ink-muted:#93A5B3;
-    --accent:#E2924A;
-    --accent-2:#3FB6AC;
-    --line:#2A3844;
-    --grid-line: rgba(231,237,242,0.05);
-  }
-}
-:root[data-theme="dark"]{
   --bg:#101922;
   --bg-alt:#16212C;
   --panel:#16212C;
@@ -38,6 +8,12 @@
   --accent-2:#3FB6AC;
   --line:#2A3844;
   --grid-line: rgba(231,237,242,0.05);
+  --font-display: "Crete Round", serif;
+  --font-body: "Crete Round", serif;
+
+  /* Kortstørrelse (endres her) */
+  --kort-bredde:340px;
+  --kort-hoyde:560px;
 }
 
 /* ===== Grunnoppsett ===== */
@@ -102,13 +78,7 @@ a{color:inherit;}
 }
 .nav-link:hover{color:var(--ink); background:var(--bg-alt);}
 .nav-link.active{color:var(--ink); background:var(--bg-alt);}
-.theme-toggle{
-  border:1px solid var(--line); background:var(--panel); border-radius:3px;
-  width:2.2rem; height:2.2rem; display:flex; align-items:center; justify-content:center;
-  cursor:pointer; font-size:1rem;
-  justify-self:end;
-  grid-column:3;
-}
+
 @media (max-width:640px){
   .navlinks{display:none;}
 }

@@ -21,30 +21,6 @@ var sectionObserver = new IntersectionObserver(function(entries){
 sections.forEach(function(s){ sectionObserver.observe(s); });
 setActiveLink('hjem');
 
-var themeToggle = document.getElementById('themeToggle');
-var themeIcon = document.getElementById('themeIcon');
-
-function currentTheme(){
-  var stored = null;
-  try { stored = localStorage.getItem('kh-theme'); } catch(e){}
-  if(stored === 'light' || stored === 'dark') return stored;
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-}
-
-function applyTheme(t){
-  document.documentElement.setAttribute('data-theme', t);
-  themeIcon.textContent = t === 'dark' ? '☀️' : '🌙';
-}
-
-applyTheme(currentTheme());
-
-themeToggle.addEventListener('click', function(){
-  var next = currentTheme() === 'dark' ? 'light' : 'dark';
-  try { localStorage.setItem('kh-theme', next); } catch(e){}
-  applyTheme(next);
-});
-
-
 var printBtn = document.getElementById('printBtn');
 if(printBtn){
   printBtn.addEventListener('click', function(){
