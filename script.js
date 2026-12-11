@@ -30,11 +30,12 @@ if(printBtn){
 }
 
 var phrases = [
-  "Fra sensor til server.",
+  "Fra kabel til kode.",
   "Fra nettverkskabel til nettverksarkitektur.",
-  "Fra sikringskapet til skyen.",
-  "Fra fysisk til applikasjon.",
-  "Fra stikkontakt til nettverkskontakt."
+  "Fra sikringskap til skyplattform.",
+  "Fra installasjon til applikasjon.",
+  "Fra stikkontakt til nettverkskontakt.",
+  "Fra drift til DevOps."
 ];
 
 var typewriterEl = document.getElementById('typewriter');
