@@ -34,7 +34,6 @@ var phrases = [
   "Fra nettverkskabel til nettverksarkitektur.",
   "Fra sikringskap til skyplattform.",
   "Fra installasjon til applikasjon.",
-  "Fra stikkontakt til nettverkskontakt.",
   "Fra drift til DevOps."
 ];
 
