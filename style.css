@@ -15,6 +15,26 @@
   --kort-bredde:340px;
   --kort-hoyde:560px;
 }
+/* ===== Intro ===== */
+#intro {
+  position: fixed; inset: 0; z-index: 10;
+  background: #fff;
+  display: grid; place-items: center;
+  transition: opacity 1s; 
+}
+#figur {
+  width:256px; height: 256px;
+  background: url(files/animasjon/piskel_elektriker.png);
+  background-size: 512px 768px;
+  image-rendering:pixelated;
+}
+
+body.ferdig #intro { opacity: 0; pointer-events: none; }
+#page, .topnav { opacity: 0; transition: opacity 1s; }
+body.ferdig #page,
+body.ferdig .topnav { opacity: 1; }
+
+
 
 /* ===== Grunnoppsett ===== */
 *{box-sizing:border-box;}
@@ -98,14 +118,7 @@ main{padding-top:4.2rem;}
 /* ===== Hjem ===== */
 .hero{position:relative; overflow:hidden; padding:4.5rem 0 5rem;}
 @media (max-width:600px){.hero{padding:3rem 0 3.5rem;}}
-.hero-traces{position:absolute; inset:0; width:100%; height:100%; opacity:0.4; z-index:0; pointer-events:none;}
-.hero-traces-mobile{display:none;}
-@media (max-width:640px){
-  .hero-traces-desktop{display:none;}
-  .hero-traces-mobile{display:block;}
-}
-.hero-traces .trace{fill:none; stroke:var(--accent); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:1000; stroke-dashoffset:1000; animation:draw 1.8s ease-out forwards;}
-.hero-traces .node{fill:var(--accent); opacity:0; animation:nodeIn 0.5s ease-out forwards;}
+@media (max-width:640px){}
 @keyframes draw{to{stroke-dashoffset:0;}}
 @keyframes nodeIn{to{opacity:0.65;}}
 .hero-inner{position:relative; z-index:1;}
@@ -114,13 +127,7 @@ main{padding-top:4.2rem;}
 .hero .lede{max-width:60ch; font-size:1.05rem; opacity:0; transform:translateY(10px); animation:rise 0.6s ease-out 0.42s forwards;}
 .hero .status-line{color:var(--ink-muted); font-size:0.95rem; margin-bottom:1.5rem; opacity:0; transform:translateY(10px); animation:rise 0.6s ease-out 0.55s forwards;}
 .hero .cta-row{display:flex; gap:0.9rem; flex-wrap:wrap; margin:1.8rem 0; opacity:0; transform:translateY(10px); animation:rise 0.6s ease-out 0.68s forwards;}
-.hero .pills{display:flex; gap:0.5rem; flex-wrap:wrap; opacity:0; transform:translateY(10px); animation:rise 0.6s ease-out 0.8s forwards;}
 @keyframes rise{to{opacity:1; transform:translateY(0);}}
-@media (prefers-reduced-motion: reduce){
-  .hero-traces .trace, .hero-traces .node, .hero h1, .hero .tagline, .hero .lede, .hero .status-line, .hero .cta-row, .hero .pills{
-    animation:none !important; opacity:1 !important; transform:none !important; stroke-dashoffset:0 !important;
-  }
-}
 
 /* skrive-animasjon */
 #typewriter::after{
