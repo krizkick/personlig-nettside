@@ -8,8 +8,8 @@ const fil = "files/animasjon/piskel_elektriker.png";
 const bilder = 6;
 const kolonner = 2;
 const rute = 256;
-const tempo = 300;
-const pause = 800;
+const tempo = 500;
+const pause = 1200;
 
 skjul.forEach(el => el.setAttribute("inert", ""));
 document.body.style.overflow = "hidden";
